@@ -13,6 +13,7 @@ final class GildedRoseTest extends TestCase
     private const AGED_BRIE = 'Aged Brie';
     private const SULFURAS = 'Sulfuras, Hand of Ragnaros';
     private const BACKSTAGE = 'Backstage passes to a TAFKAL80ETC concert';
+    private const CONJURED = 'Conjured Mana Cake';
     private const NORMAL = '+5 Dexterity Vest';
 
     public function testNormalItemLosesOneQualityAndOneSellInPerDay(): void
@@ -101,6 +102,29 @@ final class GildedRoseTest extends TestCase
         $this->assertState($this->updateOnce(self::BACKSTAGE, 15, 50), 14, 50);
         $this->assertState($this->updateOnce(self::BACKSTAGE, 10, 49), 9, 50);
         $this->assertState($this->updateOnce(self::BACKSTAGE, 5, 48), 4, 50);
+    }
+
+    public function testConjuredItemLosesTwoQualityPerDay(): void
+    {
+        $this->assertState($this->updateOnce(self::CONJURED, 10, 20), 9, 18);
+    }
+
+    public function testConjuredItemLosesFourQualityOncePastSellByDate(): void
+    {
+        $this->assertState($this->updateOnce(self::CONJURED, 0, 20), -1, 16);
+        $this->assertState($this->updateOnce(self::CONJURED, -3, 20), -4, 16);
+    }
+
+    public function testConjuredItemQualityIsNeverNegative(): void
+    {
+        $this->assertState($this->updateOnce(self::CONJURED, 5, 1), 4, 0);
+        $this->assertState($this->updateOnce(self::CONJURED, 5, 0), 4, 0);
+        $this->assertState($this->updateOnce(self::CONJURED, 0, 3), -1, 0);
+    }
+
+    public function testAnyItemWhoseNameStartsWithConjuredIsConjured(): void
+    {
+        $this->assertState($this->updateOnce('Conjured Elixir of the Mongoose', 5, 10), 4, 8);
     }
 
     public function testEachItemOfTheInventoryIsUpdatedIndependently(): void
