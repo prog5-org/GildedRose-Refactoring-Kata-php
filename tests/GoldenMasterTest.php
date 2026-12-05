@@ -64,6 +64,6 @@ final class GoldenMasterTest extends TestCase
             $line .= " -> {$item->sellIn},{$item->quality}";
         }
 
-        return $line . PHP_EOL;
+        return $line . "\n";
     }
 }
