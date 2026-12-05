@@ -7,6 +7,7 @@ namespace GildedRose;
 abstract class BaseItemUpdater implements ItemUpdater
 {
     private const MIN_QUALITY = 0;
+
     private const MAX_QUALITY = 50;
 
     final public function update(Item $item): void
@@ -30,10 +31,10 @@ abstract class BaseItemUpdater implements ItemUpdater
         }
     }
 
-    protected function decreaseQuality(Item $item): void
+    protected function decreaseQuality(Item $item, int $amount): void
     {
         if ($item->quality > self::MIN_QUALITY) {
-            $item->quality--;
+            $item->quality = max(self::MIN_QUALITY, $item->quality - $amount);
         }
     }
 

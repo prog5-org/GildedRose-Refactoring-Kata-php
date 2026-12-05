@@ -7,7 +7,7 @@ GildedRose Kata.
 
 The kata uses:
 
-- [8.0+](https://www.php.net/downloads.php)
+- [8.1+](https://www.php.net/downloads.php)
 - [Composer](https://getcomposer.org)
 
 Recommended:
@@ -144,5 +144,22 @@ PHPUnit `composer phpstan` can be run:
 ```shell script
 ps.bat
 ```
+
+## Refactoring notes
+
+`GildedRose::updateQuality()` was refactored step by step, protected by characterization tests and a golden master
+(`GoldenMasterTest`), and the "Conjured" feature was added. `Item` is left untouched, as the kata requires.
+
+- `GildedRose` only delegates: for each item, `ItemUpdaterFactory` picks an `ItemUpdater` and applies it.
+- `BaseItemUpdater` holds the shared daily template (update quality, decrease `sellIn`, adjust once expired) and the
+  quality bounds (0 to 50). Subclasses only define how quality evolves.
+- One updater per behavior: `DegradingItemUpdater` (normal and conjured items, with a rate of 1 or 2),
+  `AgedBrieUpdater`, `BackstagePassUpdater` and `SulfurasUpdater`.
+- Items whose name starts with `Conjured` degrade twice as fast.
+- A new item type is added by writing an updater and registering it in `ItemUpdaterFactory`.
+- A null inventory, a non-item value and an item without a name are rejected with an `InvalidArgumentException`.
+
+Run the tests with `composer tests`. To regenerate the golden master after an intended behavior change:
+`GOLDEN_UPDATE=1 composer tests -- --filter GoldenMasterTest`.
 
 **Happy coding**!

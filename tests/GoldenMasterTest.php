@@ -16,7 +16,9 @@ final class GoldenMasterTest extends TestCase
         'Sulfuras, Hand of Ragnaros',
         'Backstage passes to a TAFKAL80ETC concert',
     ];
+
     private const DAYS = 3;
+
     private const REFERENCE = __DIR__ . '/fixtures/golden-master.txt';
 
     public function testBehaviorMatchesTheGoldenMaster(): void

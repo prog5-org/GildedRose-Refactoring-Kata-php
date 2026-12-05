@@ -7,6 +7,7 @@ namespace GildedRose;
 final class BackstagePassUpdater extends BaseItemUpdater
 {
     private const DOUBLE_INCREASE_THRESHOLD = 11;
+
     private const TRIPLE_INCREASE_THRESHOLD = 6;
 
     protected function updateQualityForTheDay(Item $item): void

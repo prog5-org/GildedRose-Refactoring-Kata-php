@@ -11,9 +11,13 @@ use PHPUnit\Framework\TestCase;
 final class GildedRoseTest extends TestCase
 {
     private const AGED_BRIE = 'Aged Brie';
+
     private const SULFURAS = 'Sulfuras, Hand of Ragnaros';
+
     private const BACKSTAGE = 'Backstage passes to a TAFKAL80ETC concert';
+
     private const CONJURED = 'Conjured Mana Cake';
+
     private const NORMAL = '+5 Dexterity Vest';
 
     public function testNormalItemLosesOneQualityAndOneSellInPerDay(): void
@@ -163,6 +167,31 @@ final class GildedRoseTest extends TestCase
         $this->expectNotToPerformAssertions();
 
         $app = new GildedRose([]);
+        $app->updateQuality();
+    }
+
+    public function testNullInventoryIsRejectedAtConstruction(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+
+        new GildedRose(null);
+    }
+
+    public function testNullItemIsRejected(): void
+    {
+        $app = new GildedRose([null]);
+
+        $this->expectException(\InvalidArgumentException::class);
+
+        $app->updateQuality();
+    }
+
+    public function testItemWithoutNameIsRejected(): void
+    {
+        $app = new GildedRose([new Item('', 5, 10)]);
+
+        $this->expectException(\InvalidArgumentException::class);
+
         $app->updateQuality();
     }
 

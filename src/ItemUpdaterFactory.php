@@ -7,20 +7,23 @@ namespace GildedRose;
 final class ItemUpdaterFactory
 {
     private const AGED_BRIE = 'Aged Brie';
+
     private const SULFURAS = 'Sulfuras, Hand of Ragnaros';
+
     private const BACKSTAGE_PASSES = 'Backstage passes to a TAFKAL80ETC concert';
+
     private const CONJURED_PREFIX = 'Conjured';
 
-    private ItemUpdater $defaultUpdater;
+    private readonly ItemUpdater $defaultUpdater;
 
-    private ItemUpdater $conjuredUpdater;
+    private readonly ItemUpdater $conjuredUpdater;
 
-    private array $updatersByName;
+    private readonly array $updatersByName;
 
     public function __construct()
     {
-        $this->defaultUpdater = new NormalItemUpdater();
-        $this->conjuredUpdater = new ConjuredItemUpdater();
+        $this->defaultUpdater = new DegradingItemUpdater(1);
+        $this->conjuredUpdater = new DegradingItemUpdater(2);
         $this->updatersByName = [
             self::AGED_BRIE => new AgedBrieUpdater(),
             self::SULFURAS => new SulfurasUpdater(),
@@ -30,6 +33,10 @@ final class ItemUpdaterFactory
 
     public function updaterFor(Item $item): ItemUpdater
     {
+        if ($item->name === '') {
+            throw new \InvalidArgumentException('Item name must not be empty.');
+        }
+
         $updater = $this->updatersByName[$item->name] ?? null;
 
         if ($updater instanceof ItemUpdater) {
